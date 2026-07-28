@@ -1,0 +1,243 @@
+/* =========================================================
+   Hotel Las Palmas — estilo unificado
+   Misma identidad que la portada: verde palma + arena + ámbar.
+   Display: Fraunces · Cuerpo/datos: Inter.
+   ========================================================= */
+
+:root {
+  --palma:       #1c3d33;   /* verde palma (barra, botones) */
+  --palma-osc:   #16302a;
+  --palma-claro: #2f5c4d;
+  --arena:       #f6f0e4;   /* fondo cálido */
+  --arena-2:     #efe7d6;
+  --arena-3:     #e8dfcc;   /* líneas/bordes */
+  --ambar:       #c8873c;   /* acento */
+  --ambar-claro: #e0a95a;
+  --tinta:       #23201b;   /* texto */
+  --tinta-suave: #6f6a5f;
+  --tarjeta:     #ffffff;
+
+  /* Estados (semánticos) */
+  --verde: #2e9e5b; --verde-bg: #e7f5ec;
+  --rojo:  #c0492f; --rojo-bg:  #f7e6df;
+  --amar:  #c99a1e; --amar-bg:  #fdf6e0;
+  --gris:  #7a756a; --gris-bg:  #eee7d9;
+
+  --r: 8px;
+  --sombra: 0 1px 2px rgba(28,61,51,.05), 0 3px 10px rgba(28,61,51,.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  background: var(--arena);
+  color: var(--tinta);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3 { margin: 0; font-weight: 600; }
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1rem; }
+.serif { font-family: Fraunces, Georgia, serif; }
+
+/* ---------- Barra de navegación superior ---------- */
+.barra {
+  background: var(--palma);
+  color: #dfe7de;
+  display: flex; align-items: center;
+  padding: 0 22px; height: 56px; gap: 4px;
+  position: sticky; top: 0; z-index: 30;
+}
+.barra .marca {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600; color: #fff; margin-right: 28px;
+  font-size: 1.15rem; white-space: nowrap; letter-spacing: .01em;
+}
+.barra-menu { display: flex; gap: 2px; flex: 1; flex-wrap: wrap; }
+.barra a {
+  color: #b9c8bd; text-decoration: none;
+  padding: 8px 13px; border-radius: 6px; font-size: .88rem; white-space: nowrap;
+}
+.barra a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.barra a.router-link-exact-active { color: #fff; font-weight: 600; }
+.barra a.router-link-exact-active::after {
+  content: ''; display: block; height: 2px; background: var(--ambar);
+  margin-top: 6px; border-radius: 2px;
+}
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--palma-claro); color: #fff; border: 1px solid rgba(255,255,255,.18);
+  display: grid; place-items: center; font-size: .78rem; font-weight: 600;
+  cursor: pointer; margin-left: 10px; position: relative;
+}
+.menu-usuario {
+  position: absolute; right: 0; top: 44px; background: #fff; color: var(--tinta);
+  border: 1px solid var(--arena-3); border-radius: 8px; box-shadow: var(--sombra);
+  min-width: 180px; padding: 8px; z-index: 40;
+}
+.menu-usuario .info { padding: 6px 10px 10px; border-bottom: 1px solid var(--arena-3); margin-bottom: 6px; }
+.menu-usuario .info .n { font-weight: 600; }
+.menu-usuario .info .r { color: var(--tinta-suave); font-size: .78rem; text-transform: capitalize; }
+.menu-usuario button { width: 100%; text-align: left; background: none; border: none; padding: 8px 10px;
+                       border-radius: 6px; cursor: pointer; color: var(--rojo); font: inherit; }
+.menu-usuario button:hover { background: var(--rojo-bg); }
+
+/* ---------- Franja hero de cada página ---------- */
+.hero-franja {
+  position: relative; overflow: hidden;
+  background: linear-gradient(115deg, var(--palma-osc) 0%, var(--palma) 55%, #3f5a44 105%);
+  color: #fff; padding: 30px 22px;
+}
+.hero-franja-texto { max-width: 1180px; margin: 0 auto; position: relative; z-index: 2; }
+.hero-franja h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.75rem; margin: 0; letter-spacing: -.01em; }
+.hero-franja p { color: #c6d6ca; font-size: .9rem; margin: 5px 0 0; }
+.hero-franja-palma {
+  position: absolute; top: -40px; right: -30px; width: 220px; height: auto;
+  color: rgba(10,26,22,.32); transform: rotate(14deg) scaleX(-1); z-index: 1;
+}
+
+/* ---------- Contenido ---------- */
+.app-panel { min-height: 100vh; display: flex; flex-direction: column; }
+.app-panel .contenido { flex: 1; }
+.contenido { max-width: 1180px; margin: 0 auto; padding: 26px 22px 60px; width: 100%; }
+.acciones-top { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+.encabezado { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--arena-3);
+           border-radius: var(--r); padding: 18px; box-shadow: var(--sombra); }
+.tarjeta .titulo-seccion { font-family: Fraunces, Georgia, serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 14px; color: var(--palma); }
+.rejilla { display: grid; gap: 14px; }
+.k4 { grid-template-columns: repeat(4,1fr); }
+.k3 { grid-template-columns: repeat(3,1fr); }
+.k2 { grid-template-columns: repeat(2,1fr); }
+
+/* ---------- Métricas ---------- */
+.metrica .etiqueta { color: var(--tinta-suave); font-size: .78rem; margin-bottom: 6px; }
+.metrica .valor { font-family: Fraunces, Georgia, serif; font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--palma); }
+
+/* ---------- Rejilla de habitaciones ---------- */
+.habs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+.hab { border: 1px solid var(--arena-3); border-radius: 6px; text-align: center;
+       padding: 12px 4px; font-size: .82rem; font-weight: 600; }
+.hab.disponible    { background: var(--verde-bg); color: var(--verde); border-color: #bfe6cd; }
+.hab.ocupada       { background: var(--rojo-bg);  color: var(--rojo);  border-color: #e9c6ba; }
+.hab.mantenimiento { background: var(--amar-bg);  color: var(--amar);  border-color: #ecdca6; }
+.leyenda { display: flex; gap: 18px; margin-top: 14px; font-size: .78rem; color: var(--tinta-suave); }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.punto { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.punto.v { background: var(--verde); } .punto.r { background: var(--rojo); } .punto.a { background: var(--amar); }
+
+/* ---------- Tablas ---------- */
+table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+th { text-align: left; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em;
+     color: var(--tinta-suave); padding: 9px 10px; border-bottom: 1px solid var(--arena-3); font-weight: 600; }
+td { padding: 11px 10px; border-bottom: 1px solid var(--arena-3); }
+tbody tr:hover { background: var(--arena); }
+
+.pastilla { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: .74rem;
+            font-weight: 600; text-transform: capitalize; }
+.pastilla.disponible, .pastilla.reservada  { background: var(--verde-bg); color: var(--verde); }
+.pastilla.ocupada                          { background: var(--rojo-bg);  color: var(--rojo); }
+.pastilla.mantenimiento, .pastilla.finalizada { background: var(--gris-bg); color: var(--gris); }
+.pastilla.cancelada                        { background: var(--rojo-bg); color: var(--rojo); }
+.pastilla.gerente                          { background: #f3e4cb; color: #9a6a1f; }
+.pastilla.recepcionista                    { background: #e2ebe1; color: var(--palma-claro); }
+
+.enlace-accion { color: var(--ambar); background: none; border: none; cursor: pointer;
+                 font: inherit; font-size: .82rem; padding: 0; }
+.enlace-accion:hover { text-decoration: underline; color: #a6701f; }
+.enlace-accion + .enlace-accion { margin-left: 10px; }
+
+/* ---------- Formularios ---------- */
+label { display: block; font-size: .78rem; color: var(--tinta-suave); margin-bottom: 5px; }
+input, select, textarea {
+  width: 100%; padding: 9px 11px; border: 1px solid var(--arena-3); border-radius: 6px;
+  font: inherit; background: #fff; color: var(--tinta);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--ambar); outline-offset: -1px; border-color: transparent; }
+.campo { margin-bottom: 13px; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid transparent; padding: 9px 15px; }
+.btn { background: var(--palma); color: #fff; font-weight: 500; }
+.btn:hover { background: var(--palma-claro); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-linea { background: #fff; border-color: var(--arena-3); color: var(--tinta); }
+.btn-linea:hover { border-color: var(--tinta-suave); }
+.btn-ambar { background: var(--ambar); color: #fff; font-weight: 600; }
+.btn-ambar:hover { background: #b5762f; }
+.btn-chico { padding: 6px 11px; font-size: .8rem; }
+
+.barra-filtros { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px; }
+.barra-filtros > div { min-width: 130px; }
+.barra-filtros .campo { margin: 0; }
+
+.aviso { padding: 10px 13px; border-radius: 6px; font-size: .85rem; margin-bottom: 14px; }
+.aviso.error { background: var(--rojo-bg); color: var(--rojo); border: 1px solid #e9c6ba; }
+.aviso.ok    { background: var(--verde-bg); color: var(--verde); border: 1px solid #bfe6cd; }
+.vacio { text-align: center; padding: 36px 16px; color: var(--tinta-suave); }
+
+/* ---------- Reservaciones: tabla + panel lateral ---------- */
+.split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
+.panel-form { position: sticky; top: 72px; }
+
+/* ---------- Gráfica de barras (reportes) ---------- */
+.grafica { display: flex; align-items: flex-end; gap: 20px; height: 200px; padding: 10px 6px 0; }
+.grafica .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.grafica .barra-g { width: 100%; max-width: 90px; background: var(--palma-claro); border-radius: 4px 4px 0 0; min-height: 4px; transition: height .3s; }
+.grafica .cap { font-size: .74rem; color: var(--tinta-suave); }
+
+/* ---------- Login (con fondo de palmas, como la portada) ---------- */
+.pantalla-login {
+  min-height: 100vh; display: grid; place-items: center; padding: 20px;
+  background: linear-gradient(160deg, var(--palma-osc) 0%, var(--palma) 55%, #4a5f43 120%);
+}
+.caja-login { background: #fff; border: 1px solid var(--arena-3); border-radius: 12px; padding: 32px; width: 100%; max-width: 360px; box-shadow: 0 20px 50px rgba(20,40,34,.35); }
+.caja-login .marca-login { font-family: Fraunces, Georgia, serif; text-align: center; font-size: 1.5rem; color: var(--palma); margin-bottom: 4px; }
+.caja-login h2 { text-align: center; margin-bottom: 20px; color: var(--tinta-suave); font-weight: 500; font-size: .95rem; }
+.login-extra { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; margin: 4px 0 18px; }
+.login-extra label { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--tinta); }
+.login-extra input { width: auto; }
+.login-extra a { color: var(--ambar); text-decoration: none; }
+.login-pie { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--arena-3); font-size: .76rem; color: var(--tinta-suave); text-align: center; line-height: 1.7; }
+
+/* ---------- Modal ---------- */
+.fondo-modal { position: fixed; inset: 0; background: rgba(22,48,42,.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal { background: #fff; border-radius: 10px; padding: 22px; width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; }
+.modal h2 { font-family: Fraunces, Georgia, serif; margin-bottom: 16px; color: var(--palma); }
+.acciones-modal { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+/* ---------- Footer del panel ---------- */
+.pie-panel { text-align: center; padding: 20px; color: var(--tinta-suave); font-size: .8rem; border-top: 1px solid var(--arena-3); background: #fff; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; }
+  .panel-form { position: static; }
+  .habs { grid-template-columns: repeat(4, 1fr); }
+  .k4 { grid-template-columns: repeat(2,1fr); }
+  .k3, .k2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .barra { flex-wrap: wrap; height: auto; padding: 8px 14px; }
+  .barra .marca { margin-right: 12px; }
+  .barra-menu { order: 3; width: 100%; margin-top: 6px; }
+  .barra a { padding: 7px 10px; font-size: .82rem; }
+  .hero-franja { padding: 22px 16px; }
+  .hero-franja h1 { font-size: 1.4rem; }
+  .hero-franja-palma { width: 150px; opacity: .7; }
+  .fila { grid-template-columns: 1fr; }
+  table thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { border: 1px solid var(--arena-3); border-radius: 6px; margin-bottom: 10px; padding: 4px; background: #fff; }
+  td { border: none; padding: 6px 10px; display: flex; justify-content: space-between; gap: 12px; }
+  td::before { content: attr(data-col); font-weight: 600; color: var(--tinta-suave); font-size: .72rem; text-transform: uppercase; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Aviso informativo del login (sesión expirada) */
+.aviso.info { background: #fdf6e0; color: #9a6a1f; border: 1px solid #ecdca6; }
