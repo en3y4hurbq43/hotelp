@@ -1,0 +1,24 @@
+# Backend Laravel
+backend/vendor/
+backend/node_modules/
+backend/.env
+backend/storage/*.key
+backend/storage/logs/*.log
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/public/storage
+backend/.phpunit.result.cache
+
+# Frontend Vue
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
