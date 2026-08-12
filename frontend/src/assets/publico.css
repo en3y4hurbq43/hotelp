@@ -87,3 +87,7 @@
   .pub-2col { grid-template-columns: 1fr; }
   .pub-equip { grid-template-columns: 1fr; }
 }
+
+/* Botón de "Mi cuenta" destacado en la nav pública */
+.pub-btn.destacado { background: var(--ambar); border-color: var(--ambar); color: #fff; }
+.pub-btn.destacado:hover { background: #b5762f; }

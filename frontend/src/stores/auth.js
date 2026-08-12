@@ -1,9 +1,6 @@
 import { defineStore } from 'pinia'
 import http from '../api/http'
 
-// Minutos de inactividad antes de cerrar la sesión automáticamente.
-const MINUTOS_INACTIVIDAD = 20
-
 export const useAuth = defineStore('auth', {
   state: () => ({
     user: JSON.parse(localStorage.getItem('user') || 'null'),
@@ -12,7 +9,9 @@ export const useAuth = defineStore('auth', {
 
   getters: {
     autenticado: (s) => !!s.token,
-    esGerente: (s) => s.user?.rol === 'gerente'
+    esGerente: (s) => s.user?.rol === 'gerente',
+    esCliente: (s) => s.user?.rol === 'cliente',
+    esEmpleado: (s) => ['recepcionista', 'gerente'].includes(s.user?.rol)
   },
 
   actions: {
@@ -22,29 +21,23 @@ export const useAuth = defineStore('auth', {
       this.token = data.token
       localStorage.setItem('token', data.token)
       localStorage.setItem('user', JSON.stringify(data.user))
+    },
+
+    async registro(datos) {
+      const { data } = await http.post('/auth/registro', datos)
+      this.user = data.user
+      this.token = data.token
+      localStorage.setItem('token', data.token)
+      localStorage.setItem('user', JSON.stringify(data.user))
       this.marcarActividad()
     },
 
     async logout() {
-      try { await http.post('/logout') } catch (e) { /* el token ya no servía */ }
+      try { await http.post('/logout') } catch (e) { /* el token ya no servia */ }
       this.user = null
       this.token = null
       localStorage.removeItem('token')
       localStorage.removeItem('user')
-      localStorage.removeItem('ultima_actividad')
-    },
-
-    // Registra el último momento en que el usuario hizo algo.
-    marcarActividad() {
-      localStorage.setItem('ultima_actividad', Date.now().toString())
-    },
-
-    // ¿La sesión venció por estar inactiva demasiado tiempo?
-    sesionExpirada() {
-      const ultima = Number(localStorage.getItem('ultima_actividad') || 0)
-      if (!ultima) return false
-      const limite = MINUTOS_INACTIVIDAD * 60 * 1000
-      return Date.now() - ultima > limite
     }
   }
 })

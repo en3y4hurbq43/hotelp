@@ -14,7 +14,6 @@ const auth = useAuth()
 const router = useRouter()
 const route = useRoute()
 
-// Aviso si la sesión se cerró sola por inactividad.
 const aviso = ref(route.query.expirada ? 'Tu sesión se cerró por inactividad. Vuelve a iniciar sesión.' : '')
 
 async function entrar() {
@@ -26,7 +25,9 @@ async function entrar() {
   cargando.value = true
   try {
     await auth.login(email.value, password.value)
-    router.push({ name: 'dashboard' })
+    // Redirige según el rol: personal al panel, cliente a su cuenta.
+    if (auth.esCliente) router.push({ name: 'cliente-cuenta' })
+    else router.push({ name: 'dashboard' })
   } catch (e) {
     if (e.response?.status === 429) {
       error.value = 'Demasiados intentos. Espera un minuto e inténtalo de nuevo.'
@@ -62,19 +63,19 @@ async function entrar() {
 
       <div class="login-extra">
         <label><input type="checkbox" v-model="recordarme" /> Recordarme</label>
-        <a href="#" @click.prevent="error = 'Contacta al gerente para restablecer tu contraseña.'">
-          ¿Olvidaste tu contraseña?
-        </a>
+        <RouterLink to="/recuperar">¿Olvidaste tu contraseña?</RouterLink>
       </div>
 
       <button class="btn" style="width:100%" :disabled="cargando" @click="entrar">
         {{ cargando ? 'Entrando…' : 'Iniciar sesión' }}
       </button>
 
+      <div class="login-crear">
+        ¿Eres cliente nuevo?
+        <RouterLink to="/cuenta/acceso?nuevo=1">Crea tu cuenta</RouterLink>
+      </div>
+
       <div class="login-pie">
-        RF-01 / RF-02 · Roles: Recepcionista y Gerente<br />
-        gerente@laspalmas.com / gerente123<br />
-        recepcion@laspalmas.com / recepcion123<br />
         <RouterLink to="/" style="color:var(--ambar);text-decoration:none">← Volver al inicio</RouterLink>
       </div>
     </div>

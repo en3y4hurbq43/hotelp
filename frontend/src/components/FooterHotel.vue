@@ -41,7 +41,7 @@ function irASeccion(ruta) {
     <div class="ft-base">
       <span>© 2026 Hotel Las Palmas · Aguascalientes, México</span>
       <button v-if="auth.autenticado" class="ft-acceso" @click="router.push('/')">Ver página de inicio</button>
-      <button v-else class="ft-acceso" @click="router.push('/login')">Acceso empleados</button>
+      <button v-else class="ft-acceso" @click="router.push('/login')">Iniciar sesión</button>
     </div>
   </footer>
 </template>

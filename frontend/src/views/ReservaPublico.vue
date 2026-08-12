@@ -4,10 +4,12 @@ import { useRoute, useRouter } from 'vue-router'
 import NavPublica from '../components/NavPublica.vue'
 import FooterHotel from '../components/FooterHotel.vue'
 import { buscarPorSlug, pesos } from '../data/habitaciones'
+import { useAuth } from '../stores/auth'
 import { postReserva } from '../api/publico'
 
 const route = useRoute()
 const router = useRouter()
+const auth = useAuth()
 
 const hab = computed(() => buscarPorSlug(route.params.slug))
 const entrada = ref(route.query.entrada || '')
@@ -123,6 +125,11 @@ async function registrarReserva(orderId) {
         <div class="rv-form">
           <template v-if="paso === 1">
             <h2>Datos del huésped</h2>
+            <p v-if="!auth.autenticado" class="rv-cuenta">
+              ¿Ya tienes cuenta?
+              <a href="#" @click.prevent="router.push('/cuenta/acceso')">Inicia sesión</a>
+              y tu reservación quedará guardada en “Mis reservaciones”.
+            </p>
             <div class="campo">
               <label>Nombre completo</label>
               <input v-model="form.nombre" placeholder="Como aparece en tu identificación" />
@@ -230,4 +237,6 @@ async function registrarReserva(orderId) {
 .rv-ok-detalle small { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); }
 .rv-ok-detalle strong { color: var(--palma); }
 @media (max-width: 820px) { .rv-grid { grid-template-columns: 1fr; } .rv-ok-detalle { grid-template-columns: 1fr; } }
+.rv-cuenta { background: var(--arena); border-radius: 8px; padding: 10px 14px; font-size: .84rem; color: var(--tinta-suave); margin: 0 0 16px; }
+.rv-cuenta a { color: var(--ambar); font-weight: 600; }
 </style>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ClienteController;
 use App\Http\Controllers\Api\HabitacionController;
 use App\Http\Controllers\Api\HuespedController;
 use App\Http\Controllers\Api\PagoController;
@@ -14,22 +15,33 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | API REST - Hotel Las Palmas   (PASO 11: Web Services)
 |--------------------------------------------------------------------------
-| Rutas publicas: solo login.
-| Todo lo demas exige token Sanctum (PASO 12: control de acceso).
-| Las rutas marcadas con 'rol:gerente' son modulos restringidos por rol.
+| Tres tipos de usuario: recepcionista, gerente y cliente.
+| - Personal (recepcionista/gerente): módulos internos del panel.
+| - Cliente: registro, login y sus propias reservaciones.
 */
 
-// ---------- PUBLICO (sitio web del hotel, sin token) ----------
-Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1'); // máx. 5 intentos por minuto
+// ---------- PUBLICO (sin token) ----------
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::post('/auth/registro', [AuthController::class, 'registro'])->middleware('throttle:5,1');
+Route::post('/auth/recuperar', [AuthController::class, 'recuperar'])->middleware('throttle:5,1');
+Route::post('/auth/restablecer', [AuthController::class, 'restablecer'])->middleware('throttle:5,1');
+
 Route::get('/sitio/habitaciones', [SitioController::class, 'habitaciones']);
 Route::get('/sitio/habitaciones/{habitacion}/ocupadas', [SitioController::class, 'ocupadas']);
 Route::post('/sitio/reservar', [SitioController::class, 'reservar']);
 
-// ---------- PROTEGIDO (requiere token) ----------
+// ---------- CUALQUIER USUARIO AUTENTICADO ----------
 Route::middleware('auth:sanctum')->group(function () {
-
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+
+    // ---- Área del CLIENTE ----
+    Route::get('/mis-reservaciones', [ClienteController::class, 'misReservaciones']);
+    Route::patch('/mis-reservaciones/{reservacion}/cancelar', [ClienteController::class, 'cancelar']);
+});
+
+// ---------- SOLO PERSONAL (recepcionista o gerente) ----------
+Route::middleware(['auth:sanctum', 'rol:recepcionista,gerente'])->group(function () {
 
     // ---- CRUD 1: USUARIOS (solo gerente) ----
     Route::middleware('rol:gerente')->group(function () {
@@ -57,7 +69,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/habitaciones/{habitacion}', [HabitacionController::class, 'destroy']);
     });
 
-    // ---- CRUD 4: RESERVACIONES (entidad principal) ----
+    // ---- CRUD 4: RESERVACIONES ----
     Route::get('/reservaciones', [ReservacionController::class, 'index']);
     Route::post('/reservaciones', [ReservacionController::class, 'store']);
     Route::get('/reservaciones/{reservacion}', [ReservacionController::class, 'show']);

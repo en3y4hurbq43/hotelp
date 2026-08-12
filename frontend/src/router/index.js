@@ -14,6 +14,10 @@ const routes = [
   { path: '/galeria', name: 'pub-galeria', component: () => import('../views/GaleriaPublico.vue'), meta: { publica: true } },
   { path: '/contacto', name: 'pub-contacto', component: () => import('../views/ContactoPublico.vue'), meta: { publica: true } },
   { path: '/login', name: 'login', component: () => import('../views/LoginView.vue'), meta: { publica: true } },
+  { path: '/recuperar', name: 'recuperar', component: () => import('../views/RecuperarPassword.vue'), meta: { publica: true } },
+  { path: '/restablecer', name: 'restablecer', component: () => import('../views/RestablecerPassword.vue'), meta: { publica: true } },
+  { path: '/cuenta/acceso', name: 'cliente-acceso', component: () => import('../views/ClienteAcceso.vue'), meta: { publica: true } },
+  { path: '/cuenta', name: 'cliente-cuenta', component: () => import('../views/MisReservaciones.vue'), meta: { requiereCliente: true } },
 
   // ---------- PANEL INTERNO (requiere sesión) ----------
   { path: '/panel', name: 'dashboard', component: () => import('../views/DashboardView.vue'),
@@ -43,18 +47,25 @@ const router = createRouter({
 router.beforeEach((to) => {
   const auth = useAuth()
 
-  // Cierre por inactividad: si la sesión venció, se cierra antes de entrar.
-  if (auth.autenticado && auth.sesionExpirada()) {
-    auth.logout()
-    if (to.meta.requiereAuth) return { name: 'login', query: { expirada: '1' } }
+  // Rutas del panel interno: solo personal (recepcionista/gerente)
+  if (to.meta.requiereAuth) {
+    if (!auth.autenticado) return { name: 'login' }
+    if (auth.esCliente) return { name: 'cliente-cuenta' }   // un cliente no entra al panel
   }
 
-  if (to.meta.requiereAuth && !auth.autenticado) return { name: 'login' }
-  if (to.name === 'login' && auth.autenticado) return { name: 'dashboard' }
-  if (to.meta.soloGerente && !auth.esGerente) return { name: 'dashboard' }
+  // Rutas del cliente: requieren sesión
+  if (to.meta.requiereCliente && !auth.autenticado) return { name: 'cliente-acceso' }
 
-  // Cada navegación cuenta como actividad.
-  if (auth.autenticado) auth.marcarActividad()
+  // Si ya hay sesión y va al login del personal, mándalo a su lugar según su rol
+  if (to.name === 'login' && auth.autenticado) {
+    return auth.esCliente ? { name: 'cliente-cuenta' } : { name: 'dashboard' }
+  }
+  // Cliente logueado que va a la pantalla de acceso → su cuenta
+  if (to.name === 'cliente-acceso' && auth.autenticado && auth.esCliente) {
+    return { name: 'cliente-cuenta' }
+  }
+
+  if (to.meta.soloGerente && !auth.esGerente) return { name: 'dashboard' }
   return true
 })
 

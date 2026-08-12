@@ -97,8 +97,14 @@ class SitioController extends Controller
                 'telefono' => $datos['telefono'] ?? null,
             ]);
 
+            // Si quien reserva es un CLIENTE con sesión iniciada, se vincula
+            // la reserva a su cuenta para que la vea en "Mis reservaciones".
+            $cliente = auth('sanctum')->user();
+            $idCliente = ($cliente && $cliente->rol === 'cliente') ? $cliente->id : null;
+
             $reservacion = Reservacion::create([
                 'id_usuario'    => $registrador->id,
+                'id_cliente'    => $idCliente,
                 'id_huesped'    => $huesped->id_huesped,
                 'id_habitacion' => $habitacion->id_habitacion,
                 'fecha_entrada' => $datos['fecha_entrada'],

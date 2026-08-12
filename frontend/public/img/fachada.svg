@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+  <rect width="400" height="260" fill="#f2ead9"/>
+  <rect y="200" width="400" height="60" fill="#e8dfcc"/>
+  <rect x="110" y="60" width="180" height="140" fill="#f6f0e4" stroke="#d8ccb2" stroke-width="3"/>
+  <rect x="96" y="46" width="208" height="20" rx="4" fill="#1c3d33"/>
+  <text x="200" y="61" font-family="Georgia,serif" font-size="13" fill="#e0a95a" text-anchor="middle" letter-spacing="2">LAS PALMAS</text>
+  <g fill="#2f5c4d" opacity=".85">
+    <rect x="128" y="84" width="30" height="38" rx="3"/><rect x="185" y="84" width="30" height="38" rx="3"/><rect x="242" y="84" width="30" height="38" rx="3"/>
+    <rect x="128" y="136" width="30" height="38" rx="3"/><rect x="242" y="136" width="30" height="38" rx="3"/>
+  </g>
+  <rect x="185" y="136" width="30" height="64" fill="#c8873c"/>
+  <circle cx="209" cy="170" r="2.5" fill="#1a1206"/>
+  <path d="M64 200 C60 156 60 128 64 88 L70 88 C74 128 74 156 70 200 Z" fill="#1c3d33"/>
+  <path d="M67 102 C46 90 28 92 12 108 C32 102 50 106 67 116 Z" fill="#1c3d33"/>
+  <path d="M67 102 C88 90 106 92 122 108 C102 102 84 106 67 116 Z" fill="#1c3d33"/>
+  <path d="M336 200 C332 156 332 128 336 88 L342 88 C346 128 346 156 342 200 Z" fill="#1c3d33"/>
+  <path d="M339 102 C318 90 300 92 284 108 C304 102 322 106 339 116 Z" fill="#1c3d33"/>
+  <path d="M339 102 C360 90 378 92 394 108 C374 102 356 106 339 116 Z" fill="#1c3d33"/>
+  <circle cx="350" cy="44" r="18" fill="#e0a95a"/>
+</svg>

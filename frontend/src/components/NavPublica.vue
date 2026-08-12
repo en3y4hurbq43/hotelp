@@ -16,7 +16,11 @@ const auth = useAuth()
       <RouterLink to="/galeria">Galería</RouterLink>
       <RouterLink to="/contacto">Contacto</RouterLink>
     </nav>
-    <button v-if="auth.autenticado" class="pub-btn" @click="router.push('/panel')">Ir al panel</button>
-    <button v-else class="pub-btn" @click="router.push('/login')">Acceso empleados</button>
+    <!-- Personal con sesión -->
+    <button v-if="auth.esEmpleado" class="pub-btn" @click="router.push('/panel')">Ir al panel</button>
+    <!-- Cliente con sesión -->
+    <button v-else-if="auth.esCliente" class="pub-btn destacado" @click="router.push('/cuenta')">Mi cuenta</button>
+    <!-- Visitante sin sesión: un solo botón de acceso para todos -->
+    <button v-else class="pub-btn destacado" @click="router.push('/login')">Iniciar sesión</button>
   </header>
 </template>

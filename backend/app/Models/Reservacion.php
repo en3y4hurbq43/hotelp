@@ -11,6 +11,7 @@ class Reservacion extends Model
 
     protected $fillable = [
         'id_usuario',
+        'id_cliente',
         'id_huesped',
         'id_habitacion',
         'fecha_entrada',
@@ -26,9 +27,14 @@ class Reservacion extends Model
         'fecha_salida'  => 'date:Y-m-d',
     ];
 
-    public function usuario()
+public function usuario()
     {
         return $this->belongsTo(User::class, 'id_usuario', 'id');
+    }
+
+    public function cliente()
+    {
+        return $this->belongsTo(User::class, 'id_cliente', 'id');
     }
 
     public function huesped()
