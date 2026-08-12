@@ -11,9 +11,9 @@ return new class extends Migration
         Schema::create('habitaciones', function (Blueprint $table) {
             $table->id('id_habitacion');         // PK
             $table->string('numero')->unique();  // ej. "101", "201"
-            $table->enum('tipo', ['sencilla', 'doble', 'suite']);
+            $table->string('tipo');  // sencilla | doble | suite
             $table->decimal('precio', 10, 2);
-            $table->enum('estado', ['disponible', 'ocupada', 'mantenimiento'])
+            $table->string('estado')
                   ->default('disponible');
             $table->timestamps();
         });

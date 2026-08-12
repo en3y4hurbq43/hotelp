@@ -11,22 +11,17 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Usuarios de demostracion (para la exposicion, PASO 17)
-        User::create([
-            'name'     => 'Laura Mendoza',
-            'email'    => 'gerente@laspalmas.com',
-            'password' => 'gerente123',      // se encripta solo
-            'rol'      => 'gerente',
-        ]);
+        // firstOrCreate evita duplicados si el seeder corre en cada despliegue.
+        User::firstOrCreate(
+            ['email' => 'gerente@laspalmas.com'],
+            ['name' => 'Laura Mendoza', 'password' => 'gerente123', 'rol' => 'gerente']
+        );
 
-        User::create([
-            'name'     => 'Carlos Rivas',
-            'email'    => 'recepcion@laspalmas.com',
-            'password' => 'recepcion123',
-            'rol'      => 'recepcionista',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'recepcion@laspalmas.com'],
+            ['name' => 'Carlos Rivas', 'password' => 'recepcion123', 'rol' => 'recepcionista']
+        );
 
-        // Habitaciones: 3 pisos
         $tipos = [
             '101' => ['sencilla', 850],  '102' => ['sencilla', 850],
             '103' => ['doble', 1250],    '104' => ['doble', 1250],
@@ -36,15 +31,12 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($tipos as $numero => [$tipo, $precio]) {
-            Habitacion::create([
-                'numero' => $numero,
-                'tipo'   => $tipo,
-                'precio' => $precio,
-                'estado' => 'disponible',
-            ]);
+            Habitacion::firstOrCreate(
+                ['numero' => $numero],
+                ['tipo' => $tipo, 'precio' => $precio, 'estado' => 'disponible']
+            );
         }
 
-        // Huespedes de ejemplo
         $huespedes = [
             ['Ana Torres Gil', '5551234567', 'TOGA900312MDF'],
             ['Miguel Salas Ruiz', '5559876543', 'SARM880725HDF'],
@@ -52,11 +44,10 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($huespedes as [$nombre, $tel, $ident]) {
-            Huesped::create([
-                'nombre'         => $nombre,
-                'telefono'       => $tel,
-                'identificacion' => $ident,
-            ]);
+            Huesped::firstOrCreate(
+                ['identificacion' => $ident],
+                ['nombre' => $nombre, 'telefono' => $tel]
+            );
         }
     }
 }

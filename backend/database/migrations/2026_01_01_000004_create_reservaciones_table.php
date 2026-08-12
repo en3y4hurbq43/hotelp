@@ -20,7 +20,7 @@ return new class extends Migration
             $table->date('fecha_salida');
 
             // Estado del ciclo de la reservación (para check-in / check-out / cancelar)
-            $table->enum('estado', ['reservada', 'ocupada', 'finalizada', 'cancelada'])
+            $table->string('estado')
                   ->default('reservada');
 
             $table->text('notas')->nullable();
